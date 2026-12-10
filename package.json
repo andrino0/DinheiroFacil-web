@@ -1,0 +1,23 @@
+{
+  "name": "dinheiro-facil-web",
+  "version": "4.2.9",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "build:capacitor": "vite build --base=./"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.4.3",
+    "@capacitor/core": "7.4.3",
+    "@onesignal/capacitor-plugin": "^1.2.3",
+    "@supabase/supabase-js": "^2.58.0",
+    "@capacitor/app": "^7.1.2",
+    "@capgo/capacitor-updater": "lts-v7",
+    "@capacitor/local-notifications": "^7.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3",
+    "vite": "^6.4.1"
+  }
+}
