@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173d35">
+<meta name="description" content="Dinheiro Fácil: organize receitas, despesas, orçamento e objetivos.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dinheiro Fácil">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Dinheiro Fácil</title>
+<style>
+:root{color-scheme:dark;--bg:#06152f;--panel:#0b2348;--panel2:#103566;--text:#f4f8ff;--muted:#b4c7e2;--green:#79dfad;--red:#ff9289;--line:#24528a;--accent:#159fe8;--yellow:#f5c928}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#082653,#041126 58%,#06152f);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:850px;margin:auto;padding:20px 16px 44px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px 0 20px;min-width:0}.brand{display:flex;gap:12px;align-items:center;min-width:0;flex:0 1 auto}.logo{width:54px;height:54px;flex:0 0 54px;border-radius:15px;background:#0d3b83;display:grid;place-items:center;font-size:24px;overflow:hidden}.logo img{width:100%;height:100%;display:block;object-fit:contain;border-radius:inherit}.brand h1{font-size:22px;line-height:1.15;margin:0;white-space:nowrap}.brand h1 span{color:var(--yellow)}.brand .sub{margin-top:4px}.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;flex:0 1 auto}.top-actions button{white-space:nowrap}.sub,.muted{color:var(--muted);font-size:13px}.card{background:linear-gradient(145deg,rgba(10,37,78,.98),rgba(7,27,58,.98));border:1px solid #176fc2;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 10px 28px #0002}.balance{background:linear-gradient(135deg,#087bd0,#07377f 68%,#06275d);border:1px solid #159fe8;box-shadow:0 12px 30px #001a3d88}.eyebrow{font-size:12px;letter-spacing:.08em;color:#c3e9d5;font-weight:700}.big{font-size:34px;font-weight:800;margin:5px 0 16px;letter-spacing:-1px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #ffffff25;padding-top:14px}.stat small{display:block;color:#c3e9d5}.stat strong{font-size:18px}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}h2{font-size:18px;margin:0 0 14px}.row{display:flex;gap:10px;align-items:center}.row.between{justify-content:space-between}.field{margin:10px 0}.field label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}input,select,button{font:inherit}input,select{width:100%;padding:13px 12px;border:1px solid #2469ad;border-radius:12px;background:#061a38;color:var(--text);outline:none}input:focus,select:focus{border-color:#55c9ff;box-shadow:0 0 0 2px #159fe833}button{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(135deg,#55c9ff,#159fe8);color:#05234b;font-weight:750;cursor:pointer}button.secondary{background:#102f5c;color:var(--text);border:1px solid #245c9b}button.danger{background:#542d3b;color:#ffd6d2}.update-download-wrap{display:flex!important;width:100%!important;justify-content:center!important;align-items:center!important;text-align:center!important;margin:12px 0 0!important}.update-download-btn{display:inline-flex!important;float:none!important;width:auto!important;max-width:100%!important;margin:0 auto!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:12px 18px!important;border:0!important;border-radius:12px!important;background:linear-gradient(135deg,#55c9ff,#159fe8)!important;color:#05234b!important;font-weight:750!important;text-decoration:none!important;cursor:pointer!important;box-shadow:0 4px 12px #001a3d55!important;text-align:center!important}.update-download-btn::before,.update-download-btn::after{content:none!important;display:none!important}.update-download-btn:hover{filter:brightness(1.08)}.update-download-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}button.small{padding:8px 10px;font-size:13px}.seg{display:flex;background:#061a38;border:1px solid #174d86;border-radius:12px;padding:4px;gap:4px}.seg button{flex:1;background:transparent;color:var(--muted);padding:9px}.seg button.active{background:linear-gradient(135deg,#159fe8,#087bd0);color:white}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar>*{flex:1}.item{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.bubble{width:38px;height:38px;border-radius:12px;background:#123c70;display:grid;place-items:center}.itemmain{flex:1;min-width:0}.itemmain b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.itemmain small{color:var(--muted)}.amount{font-weight:750;white-space:nowrap}.empty{text-align:center;color:var(--muted);padding:24px 8px}.barrow{display:grid;grid-template-columns:100px 1fr auto;gap:8px;align-items:center;margin:10px 0;font-size:13px}.track{height:9px;background:#061a38;border-radius:99px;overflow:hidden}.fill{height:100%;background:#159fe8;border-radius:99px}.fill.over{background:var(--red)}.hidden{display:none!important}.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:18px;z-index:5}.modalbox{width:min(100%,420px);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.notice{font-size:12px;color:var(--muted);line-height:1.5}.iconbtn{padding:8px 10px;background:transparent;color:var(--muted);border:1px solid #24528a}.budgetline{padding:12px 0;border-bottom:1px solid var(--line)}.budgetline:last-child{border:0}.budgetmeta{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:7px}.pill{font-size:11px;border-radius:20px;padding:4px 8px;background:#123f70;color:#a9dcff}.pill.over{background:#542d2c;color:#ffd6d2}.copykey{font-size:19px;font-weight:800;letter-spacing:.4px;overflow-wrap:anywhere;color:#70cfff}.reportgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.reportbox{background:#071b39;border:1px solid #24528a;border-radius:12px;padding:12px}.reportbox small{display:block;color:var(--muted);font-size:11px}.reportbox b{display:block;margin-top:5px;font-size:15px;overflow-wrap:anywhere}@media(max-width:560px){.top{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:16px}.brand{flex:0 0 auto}.top-actions{width:100%;justify-content:space-between;flex-wrap:nowrap}.account-email{flex:1 1 auto;min-width:0;max-width:none}.logo{width:54px;height:54px;flex-basis:54px}.brand h1{font-size:21px}}@media(max-width:360px){.top-actions{gap:5px}.top-actions button{padding:8px 9px;font-size:12px}.account-email{font-size:10px}}@media(max-width:420px){.reportgrid{grid-template-columns:1fr}.barrow{grid-template-columns:82px 1fr auto}.big{font-size:30px}}@media(min-width:650px){.wrap{padding-top:28px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}}
+.donutWrap{display:flex;justify-content:center;align-items:center;min-height:190px}.donut{width:170px;height:170px;border-radius:50%;position:relative;display:grid;place-items:center}.donut:after{content:"";position:absolute;width:94px;height:94px;border-radius:50%;background:var(--panel)}.donutCenter{position:absolute;z-index:1;text-align:center;font-size:12px;color:var(--muted)}.donutCenter b{display:block;color:var(--text);font-size:15px}.legendRow{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:13px;border-bottom:1px solid var(--line)}.legendDot{width:10px;height:10px;border-radius:50%;flex:none}.monthBars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;min-height:155px;padding:12px 2px 0}.monthCol{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:5px;height:145px}.barPair{height:112px;width:100%;display:flex;align-items:end;justify-content:center;gap:3px;border-bottom:1px solid var(--line)}.monthBar{width:35%;min-width:7px;border-radius:5px 5px 0 0}.monthLabel{font-size:10px;color:var(--muted)}.chartLegend{display:flex;justify-content:center;gap:16px;font-size:12px;color:var(--muted);margin-top:8px}.legendSwatch{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}@media(max-width:420px){.donut{width:145px;height:145px}.donut:after{width:80px;height:80px}.monthBars{gap:4px}.monthLabel{font-size:9px}}
+
+.password-control{display:flex;gap:7px;align-items:center}.password-control input{flex:1;min-width:0}.password-eye{flex:none;width:48px;padding:11px 8px;background:#102f5c;color:var(--text);border:1px solid #245c9b;font-size:19px}.password-eye[aria-pressed="true"]{background:#087bd0;color:#fff}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.auth-tabs button{background:#102f5c;color:var(--muted);border:1px solid #245c9b}.auth-tabs button.active{background:linear-gradient(135deg,#159fe8,#087bd0);color:#fff}.auth-error{color:#ffaaa3;min-height:20px;font-size:13px}.auth-success{color:#79dfad}.account-email{font-size:11px;color:var(--muted);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.admin-user{padding:12px 0;border-bottom:1px solid var(--line)}.admin-user:last-child{border:0}
+
+.notification-bell{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:38px;padding:7px 10px;font-size:17px;line-height:1}
+.notification-bell.has-unread{border-color:#159fe8;color:#fff;background:#103566}
+.notification-bell-count{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;display:grid;place-items:center;background:#ef4444;color:#fff;border:2px solid #06152f;font-size:10px;font-weight:800;line-height:1}
+.notification-bell-count.hidden{display:none!important}
+.top{padding:12px 14px;border:1px solid #1b4778;border-radius:18px;background:linear-gradient(135deg,rgba(11,35,72,.92),rgba(6,21,47,.92));box-shadow:0 8px 24px #0002}
+.top-actions{gap:7px}
+.top-actions button{flex:0 0 auto}
+#announcementList .budgetline{padding:14px 0}
+#announcementList .row.between{gap:10px;flex-wrap:wrap}
+#announcementList .row.between>div{gap:7px;flex-wrap:wrap;justify-content:flex-end}
+#announcementList button:disabled,#clearAnnouncementsBtn:disabled{opacity:.55;cursor:wait}
+@media(max-width:560px){
+ .top{padding:12px;border-radius:16px}
+ .top-actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px}
+ .account-email{max-width:100%;font-size:11px}
+ .top-actions button{padding:9px 10px}
+ .brand h1{font-size:20px}
+ .brand .sub{font-size:11px}
+}
+@media(max-width:360px){
+ .top-actions{grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px}
+ .top-actions button{padding:8px;font-size:11px}
+ .account-email{font-size:10px}
+}
+
+
+/* Botão do sininho: centralizado e sem ícones decorativos. */
+.update-download-wrap::before,.update-download-wrap::after{content:none!important;display:none!important}
+
+/* Navegação inferior fixa: sete áreas, sem rolagem horizontal. */
+.wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.page-view-hidden{display:none!important}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:rgba(5,20,44,.97);border-top:1px solid #2469ad;box-shadow:0 -8px 24px #0005;backdrop-filter:blur(12px)}
+.bottom-nav button{min-width:0;min-height:52px;padding:5px 1px 3px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid transparent;border-radius:10px;background:transparent;color:#b4c7e2}
+.bottom-nav button.active{background:#103566;border-color:#159fe8;color:#fff}
+.bottom-nav .nav-icon{font-size:17px;line-height:1}
+.bottom-nav .nav-label{display:block;width:100%;font-size:8px;line-height:1.1;font-weight:700;white-space:normal;overflow-wrap:anywhere;text-align:center}
+@media(min-width:600px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,850px);border-left:1px solid #2469ad;border-right:1px solid #2469ad;border-radius:16px 16px 0 0;padding-left:12px;padding-right:12px}.bottom-nav .nav-label{font-size:10px}.bottom-nav .nav-icon{font-size:19px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo"><img src="icon.png" alt="Logotipo Dinheiro Fácil"></div><div><h1>Dinheiro <span>Fácil</span></h1><div class="sub">Organize hoje. Conquiste amanhã.</div></div></div>
+ <div class="top-actions"><span class="account-email" id="accountEmail"></span><button class="secondary small" id="authLogoutBtn" type="button">Sair</button><button class="iconbtn small notification-bell" id="announcementBell" type="button" title="Avisos e notificações" aria-label="Avisos e notificações" aria-controls="announcementsCard"><span aria-hidden="true">🔔</span><span class="notification-bell-count hidden" id="announcementBellCount" aria-live="polite">0</span></button><button class="iconbtn small" id="lockBtn" title="Bloquear">🔒 Bloquear</button></div>
+</header>
+<main id="app" class="hidden">
+ <section class="card balance" data-page="home">
+  <div class="eyebrow">SALDO ACUMULADO</div><div class="big" id="balance">R$ 0,00</div>
+  <div class="stats"><div class="stat"><small>↙ Receitas</small><strong class="green" id="income">R$ 0,00</strong></div><div class="stat"><small>↗ Despesas</small><strong class="red" id="expenses">R$ 0,00</strong></div></div>
+ </section>
+ <div class="twocol">
+ <section class="card" data-page="home">
+  <h2 id="formTitle">Adicionar lançamento</h2>
+  <div class="seg"><button type="button" id="expenseType" class="active">Despesa</button><button type="button" id="incomeType">Receita</button></div>
+  <form id="txForm">
+   <div class="field"><label for="description">Descrição</label><input id="description" maxlength="80" placeholder="Ex.: supermercado" required></div>
+   <div class="field"><label for="amount">Valor (R$)</label><input id="amount" inputmode="decimal" placeholder="0,00" required></div>
+   <div class="field"><label for="category">Categoria</label><select id="category"></select></div>
+   <div class="field"><label for="date">Data</label><input id="date" type="date" required></div>
+   <div class="row"><button id="saveBtn" type="submit" style="flex:1">＋ Adicionar</button><button id="cancelEdit" type="button" class="secondary hidden">Cancelar</button></div>
+  </form>
+ </section>
+ <section class="card" data-page="home">
+  <h2>Visão do mês</h2>
+  <div class="field"><label for="month">Escolha o mês</label><input type="month" id="month"></div>
+  <div id="monthSummary" class="muted">Nenhum lançamento neste mês.</div>
+  <div id="categoryChart"></div>
+ </section>
+ </div>
+ <section class="card" data-page="transactions">
+  <div class="row between"><h2 style="margin:0">Histórico mensal</h2><span class="muted" id="count">0 lançamentos</span></div>
+  <div class="field"><label for="historyMonth">Consultar mês / arquivo histórico</label><select id="historyMonth"></select></div>
+  <div id="historySummary"></div>
+  <div class="field"><input id="search" placeholder="Buscar neste mês por descrição ou categoria"></div>
+  <div id="history"><div class="empty">Seus lançamentos aparecerão aqui.</div></div>
+ </section>
+
+ <section class="card" id="forecastCard" data-page="forecasts">
+  <h2>Contas e receitas previstas</h2>
+  <p class="notice">Cadastre valores que ainda vão acontecer. Eles entram na projeção, mas não alteram seu saldo atual até serem registrados como lançamentos realizados.</p>
+  <form id="plannedForm">
+   <div class="field"><label for="plannedDescription">Descrição</label><input id="plannedDescription" maxlength="80" placeholder="Ex.: aluguel, salário, internet" required></div>
+   <div class="grid2">
+    <div class="field"><label for="plannedType">Tipo</label><select id="plannedType"><option>Despesa</option><option>Receita</option></select></div>
+    <div class="field"><label for="plannedAmount">Valor (R$)</label><input id="plannedAmount" inputmode="decimal" placeholder="0,00" required></div>
+   </div>
+   <div class="grid2">
+    <div class="field"><label for="plannedCategory">Categoria</label><select id="plannedCategory"></select></div>
+    <div class="field"><label for="plannedDate">Primeira data</label><input id="plannedDate" type="date" required></div>
+   </div>
+   <label class="row" style="font-size:13px;color:var(--muted);margin:8px 0 14px"><input id="plannedRecurring" type="checkbox" style="width:auto"> Repetir todo mês</label>
+   <button type="submit" style="width:100%">＋ Adicionar previsão</button>
+  </form>
+  <div id="plannedList"></div>
+  <div id="projectionSummary" style="margin-top:14px"></div>
+  <div id="dailySafeSpend" style="margin-top:12px"></div>
+ </section>
+
+ <section class="card" id="planningCard" data-page="forecasts">
+  <h2>Planejamento e limites de gastos</h2>
+  <p class="notice">Defina quanto pretende gastar em cada categoria no mês selecionado. O aplicativo acompanha o valor utilizado e avisa quando o limite for ultrapassado.</p>
+  <div class="field"><label for="budgetMonth">Mês do planejamento</label><input type="month" id="budgetMonth"></div>
+  <form id="budgetForm">
+   <div class="grid2">
+    <div class="field"><label for="budgetCategory">Categoria</label><select id="budgetCategory"></select></div>
+    <div class="field"><label for="budgetAmount">Limite mensal (R$)</label><input id="budgetAmount" inputmode="decimal" placeholder="Ex.: 500,00" required></div>
+   </div>
+   <button type="submit" style="width:100%">Salvar limite</button>
+  </form>
+  <div id="budgetList"><div class="empty">Defina limites para acompanhar seus gastos.</div></div>
+ </section>
+
+
+ <section class="card" id="intelligentCard" data-page="reports">
+  <h2>Resumo financeiro inteligente</h2>
+  <p class="notice">Compare as despesas com o mês anterior e identifique categorias que estão acima da média recente.</p>
+  <div id="intelligentSummary"><p class="notice">Calculando resumo...</p></div>
+ </section>
+
+ <section class="card" id="reportsCard" data-page="reports">
+  <h2>Relatórios avançados</h2>
+  <p class="notice">Resumo do mês selecionado acima, com totais, resultado e distribuição das despesas por categoria.</p>
+  <div id="reportSummary"></div>
+  <h3 style="font-size:15px;margin:18px 0 8px">Comparativo dos últimos 6 meses</h3>
+  <p class="notice">Receitas e despesas registradas em cada mês.</p>
+  <div id="monthlyComparison"></div>
+  <h3 style="font-size:15px;margin:18px 0 8px">Gastos por categoria</h3>
+  <div id="categoryDonut" class="donutWrap"></div>
+  <div id="reportCategories"></div>
+  <div class="toolbar" style="margin-top:14px">
+   <button class="secondary" id="csvBtn">⬇ Exportar planilha CSV</button>
+  </div>
+  <p class="notice">O CSV inclui os lançamentos registrados e pode ser aberto em programas de planilha, como Excel e LibreOffice.</p>
+ </section>
+
+ <section class="card" id="supportCard" data-page="pix">
+  <h2>❤️ Apoie o Dinheiro Fácil</h2>
+  <p>O Dinheiro Fácil é gratuito. Se este aplicativo ajuda você a organizar sua vida financeira, poderá apoiar o projeto com uma contribuição voluntária de qualquer valor.</p>
+  <div class="field">
+   <label>Chave PIX — celular</label>
+   <div class="copykey" id="pixKey">+55 53 99108-6944</div>
+  </div>
+  <button id="copyPixBtn" style="width:100%">📋 Copiar chave PIX</button>
+  <p class="notice" style="margin-top:12px">A contribuição é totalmente opcional. Todas as funcionalidades permanecem gratuitas, independentemente de qualquer doação. Antes de contribuir, confira no aplicativo do seu banco o nome do destinatário.</p>
+  <div class="toolbar" style="margin-top:12px">
+   <a href="mailto:andrino@andrino.com.br" style="flex:1;text-align:center;padding:12px;border-radius:12px;background:#103566;color:var(--text);text-decoration:none;font-weight:700">Enviar e-mail</a>
+   <a href="https://wa.me/5553991086944" target="_blank" rel="noopener" style="flex:1;text-align:center;padding:12px;border-radius:12px;background:#103566;color:var(--text);text-decoration:none;font-weight:700">WhatsApp</a>
+  </div>
+ </section>
+
+ <section class="card" id="securityCard" data-page="more">
+  <h2>Dados e segurança</h2>
+  <div class="toolbar">
+   <button class="secondary" id="exportBtn">⬇ Exportar backup</button>
+   <button class="secondary" id="importBtn">⬆ Importar backup</button>
+   <button class="secondary" id="pinBtn">🔑 Alterar PIN</button>
+  </div>
+  <input type="file" id="fileInput" accept="application/json,.json" class="hidden">
+  <p class="notice">Os dados ficam armazenados neste navegador e neste aparelho. Exporte um backup regularmente para não perder seus registros se limpar os dados do navegador ou trocar de celular. O PIN bloqueia a tela, mas não substitui a criptografia de um cofre bancário.</p>
+ </section>
+
+ <section class="card" id="announcementsCard" data-page="notices">
+   <div class="row between"><h2 style="margin:0">🔔 Avisos e notificações</h2><div class="row" style="align-items:center"><span class="pill" id="announcementCount">Carregando...</span><button class="secondary small" id="clearAnnouncementsBtn" type="button">Limpar avisos</button></div></div>
+  <p class="notice">Comunicados e novidades do Dinheiro Fácil. Você pode excluir um aviso individualmente ou limpar todos nesta conta.</p>
+  <div id="announcementList"><div class="empty">Buscando avisos...</div></div>
+ </section>
+
+ <section class="card hidden" id="adminPanel" data-page="more">
+  <div class="row between"><h2 style="margin:0">👑 Painel administrativo</h2><span class="pill" id="adminCount">0 usuários</span></div>
+  <p class="notice">Contas registradas no Dinheiro Fácil. Somente o administrador autorizado pode visualizar esta lista.</p>
+  <div id="adminUsers"><div class="empty">Carregando usuários...</div></div>
+ </section>
+
+ <section class="card" id="aboutCard" data-page="more">
+  <h2>Sobre o aplicativo</h2>
+  <div style="font-size:20px;font-weight:800;margin:4px 0">Dinheiro Fácil</div>
+  <p class="muted" style="margin:4px 0 14px">Organize hoje. Conquiste amanhã.</p>
+  <p><b>Desenvolvido por:</b> Andrino Morales Botelho</p>
+  <p><b>E-mail:</b> <a href="mailto:andrino@andrino.com.br" style="color:var(--green)">andrino@andrino.com.br</a></p>
+  <p><b>WhatsApp:</b> <a href="https://wa.me/5553991086944" target="_blank" rel="noopener" style="color:var(--green)">(53) 99108-6944</a></p>
+  <p><b>Versão:</b> 4.2.9</p>
+  <p class="notice">Seus lançamentos ficam armazenados neste aparelho. Faça backups regularmente. A política de privacidade completa deverá estar disponível antes da publicação comercial.</p>
+  <div class="field" style="margin-top:16px">
+   <p class="notice" id="pushStatus">Notificações push: aguardando configuração.</p>
+   <button class="secondary" id="pushToggle" type="button" style="width:100%">Ativar notificações</button>
+  </div>
+  <div class="field" style="margin-top:16px">
+   <p class="notice" id="reminderStatus">Lembretes diários: aguardando configuração.</p>
+   <label class="row"><input id="df_daily_reminder_901" type="checkbox" style="width:auto"> 09:00 — Manhã</label>
+   <label class="row"><input id="df_daily_reminder_902" type="checkbox" style="width:auto"> 15:00 — Tarde</label>
+   <label class="row"><input id="df_daily_reminder_903" type="checkbox" style="width:auto"> 20:00 — Noite</label>
+  </div>
+  <div class="field" style="margin-top:16px">
+   <button class="secondary" id="telemetryToggle" type="button" style="width:100%">Ativar estatísticas anônimas</button>
+  </div>
+  <p class="notice">© 2026 Dinheiro Fácil. Todos os direitos reservados.</p>
+ </section>
+ <div class="foot">© 2026 Dinheiro Fácil. Todos os direitos reservados.<br>Desenvolvido por Andrino Morales Botelho.</div>
+
+ <nav class="bottom-nav" id="bottomNav" aria-label="Navegação principal">
+  <button type="button" class="active" data-nav-page="home" aria-current="page"><span class="nav-icon">🏠</span><span class="nav-label">Início</span></button>
+  <button type="button" data-nav-page="transactions"><span class="nav-icon">↔️</span><span class="nav-label">Histórico</span></button>
+  <button type="button" data-nav-page="forecasts"><span class="nav-icon">📅</span><span class="nav-label">Previsões</span></button>
+  <button type="button" data-nav-page="reports"><span class="nav-icon">📊</span><span class="nav-label">Relatórios</span></button>
+  <button type="button" data-nav-page="more"><span class="nav-icon">⚙️</span><span class="nav-label">Mais</span></button>
+  <button type="button" data-nav-page="pix"><span class="nav-icon">❤️</span><span class="nav-label">PIX</span></button>
+  <button type="button" data-nav-page="notices"><span class="nav-icon">🔔</span><span class="nav-label">Avisos</span></button>
+ </nav>
+
+</main>
+<section class="card hidden" id="publicSupportCard" aria-labelledby="publicSupportTitle" style="position:relative;z-index:7">
+ <h2 id="publicSupportTitle">❤️ Quer apoiar o projeto?</h2>
+ <p>O Dinheiro Fácil é um aplicativo gratuito. Se ele ajuda você a organizar sua vida financeira e quiser contribuir para manter e melhorar o projeto, seu apoio é muito bem-vindo.</p>
+ <p><b>A contribuição é totalmente voluntária.</b> Qualquer valor ajuda e todas as funcionalidades continuam gratuitas.</p>
+ <div class="field">
+  <label for="publicPixKey">Chave PIX — celular</label>
+  <div class="copykey" id="publicPixKey">+55 53 99108-6944</div>
+ </div>
+ <button id="publicCopyPixBtn" type="button" style="width:100%">📋 Copiar chave PIX</button>
+ <p class="notice" style="margin-top:12px">Antes de confirmar, confira no aplicativo do seu banco o nome do destinatário.</p>
+</section>
+</div>
+<div class="modal" id="authGate" style="z-index:10">
+ <div class="modalbox">
+  <div class="brand"><div class="logo">💰</div><div><h1>Dinheiro <span style="color:var(--yellow)">Fácil</span></h1><div class="sub">Entre ou crie sua conta</div></div></div>
+  <div class="auth-tabs" id="authTabs"><button type="button" id="authLoginTab" class="active">Entrar</button><button type="button" id="authSignupTab">Criar conta</button></div>
+  <form id="authForm">
+   <div class="field hidden" id="authNameWrap"><label for="authName">Seu nome</label><input id="authName" maxlength="100" autocomplete="name" placeholder="Nome completo"></div>
+   <div class="field" id="authEmailWrap"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" required placeholder="seuemail@exemplo.com"></div>
+   <div class="field"><label id="authPasswordLabel" for="authPassword">Senha</label><div class="password-control"><input id="authPassword" type="password" minlength="8" autocomplete="current-password" required placeholder="Mínimo de 8 caracteres"><button type="button" class="password-eye" data-toggle-password="authPassword" aria-label="Mostrar senha" aria-pressed="false">◉</button></div></div>
+   <div class="field hidden" id="authConfirmPasswordWrap"><label for="authConfirmPassword">Confirmar senha</label><div class="password-control"><input id="authConfirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Digite a senha novamente"><button type="button" class="password-eye" data-toggle-password="authConfirmPassword" aria-label="Mostrar confirmação da senha" aria-pressed="false">◉</button></div></div>
+   <button type="submit" id="authSubmitBtn" style="width:100%">Entrar</button>
+  </form>
+  <button type="button" class="secondary" id="authForgotBtn" style="width:100%;margin-top:10px">Esqueci minha senha</button>
+  <p class="notice" id="authMessage" aria-live="polite"></p>
+  <p class="notice">Seus lançamentos atuais continuam neste aparelho. A conta protege o acesso, mas não transfere seus dados financeiros para a nuvem.</p>
+ </div>
+</div>
+<div class="modal hidden" id="gate">
+ <div class="modalbox">
+  <div class="brand"><div class="logo">🔐</div><div><h1 id="gateTitle">Criar seu PIN</h1><div class="sub" id="gateSub">Escolha um PIN de 4 a 8 números.</div></div></div>
+  <form id="pinForm">
+   <div class="field"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required placeholder="4 a 8 números"></div>
+   <div class="field hidden" id="confirmWrap"><label for="confirmPin">Repita o PIN</label><input id="confirmPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" placeholder="Confirme o PIN"></div>
+   <button type="submit" style="width:100%">Continuar</button><p class="notice" id="pinError"></p>
+  </form>
+ </div>
+</div>
+<div class="modal hidden" id="telemetryConsentModal" style="z-index:6">
+ <div class="modalbox">
+  <h2>Ajude a melhorar o Dinheiro Fácil</h2>
+  <p class="notice">Se você concordar, o aplicativo enviará um identificador aleatório desta instalação, o tipo de dispositivo, a versão do app e a data de uso. Isso permite estimar instalações e uso ativo.</p>
+  <p class="notice"><b>Não enviamos</b> seus lançamentos, valores, descrições, categorias, saldo ou PIN. Seus dados financeiros continuam armazenados somente neste aparelho. A participação é opcional e pode ser desativada a qualquer momento em Sobre o aplicativo.</p>
+  <div class="toolbar" style="margin-top:16px">
+   <button id="telemetryAccept" type="button" style="flex:1">Concordo e ativar</button>
+   <button id="telemetryDecline" type="button" class="secondary" style="flex:1">Agora não</button>
+  </div>
+ </div>
+</div>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Service Worker:', error));
+  });
+}
+</script>
+<script type="module" src="./main.js"></script>
+</body></html>
