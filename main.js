@@ -258,7 +258,7 @@ async function loadAnnouncements(){
   if(!response.ok)throw new Error('HTTP '+response.status);
   const items=await response.json();
   // Compara a versão instalada com o manifesto público atualizado junto do APK no site.
-  try{
+  if(isNativeApp())try{
    const releaseResponse=await fetch('https://andrino0.github.io/DinheiroFacil-site/version.json',{cache:'no-store'});
    if(releaseResponse.ok){
     const release=await releaseResponse.json(),latestVersion=String(release?.version||'').trim();
