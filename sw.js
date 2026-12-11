@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'dinheiro-facil-web-';
-const CACHE_NAME = CACHE_PREFIX + '4.2.9-logo2';
+const CACHE_NAME = CACHE_PREFIX + '4.2.9-logo3';
 const APP_SHELL = ['./', './manifest.webmanifest', './icon.png'];
 
 self.addEventListener('install', event => {
