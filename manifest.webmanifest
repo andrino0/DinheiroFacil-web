@@ -12,7 +12,7 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "./icon.png?v=4.2.9-logo",
+      "src": "./icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
